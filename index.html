@@ -7,433 +7,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #F1F3F4;
-    --card: #FFFFFF;
-    --text-primary: #202124;
-    --text-secondary: #5F6368;
-    --accent: #1A73E8;
-    --accent-light: #E8F0FE;
+    --bg: #F1F3F4; --card: #FFFFFF; --text-primary: #202124;
+    --text-secondary: #5F6368; --accent: #1A73E8; --accent-light: #E8F0FE;
     --border: #DADCE0;
     --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
     --shadow-hover: 0 4px 12px rgba(0,0,0,0.12), 0 8px 32px rgba(0,0,0,0.06);
-    --radius: 16px;
-    --radius-sm: 8px;
+    --radius: 16px; --radius-sm: 8px;
   }
-
-  body {
-    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text-primary);
-    min-height: 100vh;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  /* NAV */
-  nav {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: 0 40px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 17px;
-    color: var(--text-primary);
-    letter-spacing: -0.3px;
-  }
-  .nav-logo-icon {
-    width: 32px; height: 32px;
-    background: var(--accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    color: white;
-    font-size: 16px;
-  }
-  .nav-tag {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-light);
-    padding: 3px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.3px;
-  }
-
-  /* MAIN */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-
-  /* HERO */
-  .hero {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  .hero h1 {
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -0.8px;
-    color: var(--text-primary);
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
+  body { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+  nav { background: var(--card); border-bottom: 1px solid var(--border); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text-primary); letter-spacing: -0.3px; }
+  .nav-logo-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+  .nav-tag { font-size: 11px; font-weight: 500; color: var(--accent); background: var(--accent-light); padding: 3px 10px; border-radius: 20px; letter-spacing: 0.3px; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  .hero { text-align: center; margin-bottom: 48px; }
+  .hero h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.8px; color: var(--text-primary); margin-bottom: 12px; line-height: 1.2; }
   .hero h1 span { color: var(--accent); }
-  .hero p {
-    font-size: 17px;
-    color: var(--text-secondary);
-    font-weight: 300;
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  /* CARD */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 32px;
-    margin-bottom: 24px;
-    transition: box-shadow 0.2s ease;
-  }
+  .hero p { font-size: 17px; color: var(--text-secondary); font-weight: 300; max-width: 560px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; margin-bottom: 24px; transition: box-shadow 0.2s ease; }
   .card:hover { box-shadow: var(--shadow-hover); }
-
-  .card-title {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-title-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  /* FORM GRID */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
+  .card-title { font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 24px; display: flex; align-items: center; gap: 8px; }
+  .card-title-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   .form-group.full { grid-column: 1 / -1; }
-
-  label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-
-  input, select, textarea {
-    font-family: "Roboto", sans-serif;
-    font-size: 15px;
-    color: var(--text-primary);
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    width: 100%;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
-    background: #fff;
-  }
+  label { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+  input, select, textarea { font-family: "Roboto", sans-serif; font-size: 15px; color: var(--text-primary); background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,115,232,0.12); background: #fff; }
   textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
   select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235F6368' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
-
-  /* MATURITY SLIDER */
   .maturity-row { display: flex; align-items: center; gap: 16px; }
-  .maturity-row input[type=range] {
-    flex: 1; padding: 0;
-    background: transparent; border: none; box-shadow: none;
-    accent-color: var(--accent);
-    height: 4px;
-    cursor: pointer;
-  }
+  .maturity-row input[type=range] { flex: 1; padding: 0; background: transparent; border: none; box-shadow: none; accent-color: var(--accent); height: 4px; cursor: pointer; }
   .maturity-row input[type=range]:focus { box-shadow: none; border: none; }
   .maturity-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
-  .maturity-val {
-    min-width: 32px; text-align: center;
-    font-weight: 700; font-size: 20px; color: var(--accent);
-  }
-
-  /* CHIPS */
+  .maturity-val { min-width: 32px; text-align: center; font-weight: 700; font-size: 20px; color: var(--accent); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .chip {
-    font-family: "Roboto", sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: var(--bg);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    user-select: none;
-  }
+  .chip { font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; user-select: none; }
   .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
   .chip.selected { background: var(--accent); color: white; border-color: var(--accent); }
-
-  /* BUTTON */
-  .btn-primary {
-    font-family: "Roboto", sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    color: white;
-    background: var(--accent);
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 14px 32px;
-    cursor: pointer;
-    transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 2px 8px rgba(26,115,232,0.28);
-  }
+  .btn-primary { font-family: "Roboto", sans-serif; font-size: 15px; font-weight: 500; color: white; background: var(--accent); border: none; border-radius: var(--radius-sm); padding: 14px 32px; cursor: pointer; transition: background 0.18s, transform 0.12s, box-shadow 0.18s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(26,115,232,0.28); }
   .btn-primary:hover { background: #1557b0; box-shadow: 0 4px 16px rgba(26,115,232,0.36); transform: translateY(-1px); }
   .btn-primary:active { transform: translateY(0); }
-  .btn-primary:disabled { background: var(--text-secondary); box-shadow: none; cursor: not-allowed; transform: none; }
-
   .btn-row { display: flex; justify-content: flex-end; margin-top: 8px; }
-
-  /* LOADING */
-  .loading-state {
-    display: none;
-    text-align: center;
-    padding: 64px 32px;
-  }
+  .loading-state { display: none; text-align: center; padding: 64px 32px; }
   .loading-state.visible { display: block; }
-  .spinner {
-    width: 44px; height: 44px;
-    border: 3px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 20px;
-  }
+  .spinner { width: 44px; height: 44px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading-state p { color: var(--text-secondary); font-size: 15px; font-weight: 300; }
   .loading-state strong { display: block; font-size: 17px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; }
-
-  /* RESULTS */
   #results { display: none; }
   #results.visible { display: block; }
-
-  .results-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
   .results-header h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
   .results-meta { font-size: 13px; color: var(--text-secondary); }
-
-  .btn-outline {
-    font-family: "Roboto", sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-light);
-    border: 1.5px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 8px 18px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
+  .btn-outline { font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-light); border: 1.5px solid var(--accent); border-radius: var(--radius-sm); padding: 8px 18px; cursor: pointer; transition: all 0.15s; }
   .btn-outline:hover { background: var(--accent); color: white; }
-
-  /* FRAMEWORK TABS */
-  .tabs {
-    display: flex;
-    gap: 4px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 4px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-  }
-  .tab {
-    font-family: "Roboto", sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: none;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
+  .tabs { display: flex; gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 28px; flex-wrap: wrap; }
+  .tab { font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; white-space: nowrap; }
   .tab:hover { color: var(--text-primary); background: rgba(0,0,0,0.04); }
   .tab.active { background: var(--card); color: var(--accent); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-
-  /* FRAMEWORK PANEL */
   .framework-panel { display: none; }
   .framework-panel.active { display: block; animation: fadeIn 0.25s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* INSIGHT SECTIONS */
   .insight-section { margin-bottom: 28px; }
-  .insight-section h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .insight-section h3 .tag {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.2px;
-  }
+  .insight-section h3 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .insight-section h3 .tag { font-size: 11px; font-weight: 500; padding: 2px 10px; border-radius: 20px; letter-spacing: 0.2px; }
   .tag-green { background: #E6F4EA; color: #137333; }
   .tag-red { background: #FCE8E6; color: #C5221F; }
   .tag-blue { background: var(--accent-light); color: var(--accent); }
   .tag-amber { background: #FEF7E0; color: #B06000; }
   .tag-purple { background: #F3E8FD; color: #6A0DAD; }
-
   .insight-items { display: flex; flex-direction: column; gap: 12px; }
-  .insight-item {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 16px 18px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-primary);
-    border-left: 3px solid var(--accent);
-    transition: transform 0.15s;
-  }
+  .insight-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 18px; font-size: 14px; line-height: 1.65; color: var(--text-primary); border-left: 3px solid var(--accent); transition: transform 0.15s; }
   .insight-item:hover { transform: translateX(3px); }
   .insight-item.green { border-left-color: #34A853; }
   .insight-item.red { border-left-color: #EA4335; }
   .insight-item.amber { border-left-color: #FBBC04; }
   .insight-item.purple { border-left-color: #9334E6; }
-
   .insight-item strong { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
-
-  /* TIMELINE */
   .timeline { display: flex; flex-direction: column; gap: 16px; }
-  .timeline-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .timeline-badge {
-    min-width: 90px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 20px;
-    text-align: center;
-    letter-spacing: 0.3px;
-    margin-top: 2px;
-  }
+  .timeline-item { display: flex; gap: 16px; align-items: flex-start; }
+  .timeline-badge { min-width: 90px; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; text-align: center; letter-spacing: 0.3px; margin-top: 2px; }
   .badge-short { background: #E6F4EA; color: #137333; }
   .badge-mid { background: var(--accent-light); color: var(--accent); }
   .timeline-content { font-size: 14px; line-height: 1.65; color: var(--text-primary); }
   .timeline-content strong { display: block; font-weight: 600; margin-bottom: 3px; }
-
-  /* EXECUTIVE SUMMARY */
-  .exec-summary {
-    background: linear-gradient(135deg, #E8F0FE 0%, #F1F8FF 100%);
-    border: 1px solid rgba(26,115,232,0.2);
-    border-radius: var(--radius);
-    padding: 28px 32px;
-    margin-bottom: 28px;
-  }
-  .exec-summary h3 {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-  .exec-summary p {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--text-primary);
-    font-weight: 300;
-  }
-
-  /* SCORE CARDS */
-  .score-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .score-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .score-num {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .score-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  /* ERROR */
-  .error-msg {
-    display: none;
-    background: #FCE8E6;
-    border: 1px solid #F28B82;
-    border-radius: var(--radius-sm);
-    padding: 14px 18px;
-    font-size: 14px;
-    color: #C5221F;
-    margin-top: 16px;
-  }
+  .exec-summary { background: linear-gradient(135deg, #E8F0FE 0%, #F1F8FF 100%); border: 1px solid rgba(26,115,232,0.2); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 28px; }
+  .exec-summary h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .exec-summary p { font-size: 16px; line-height: 1.75; color: var(--text-primary); font-weight: 300; }
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .score-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+  .score-num { font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+  .score-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .error-msg { display: none; background: #FCE8E6; border: 1px solid #F28B82; border-radius: var(--radius-sm); padding: 14px 18px; font-size: 14px; color: #C5221F; margin-top: 16px; }
   .error-msg.visible { display: block; }
-
   @media (max-width: 640px) {
     main { padding: 28px 16px 60px; }
     .form-grid { grid-template-columns: 1fr; }
@@ -441,7 +109,6 @@
     .hero h1 { font-size: 28px; }
     nav { padding: 0 20px; }
     .card { padding: 22px 20px; }
-    .tabs { gap: 2px; }
     .tab { padding: 7px 12px; font-size: 12px; }
   }
 </style>
@@ -450,10 +117,10 @@
 
 <nav>
   <div class="nav-logo">
-    <div class="nav-logo-icon">◈</div>
+    <div class="nav-logo-icon">&#9672;</div>
     Strategy Advisor
   </div>
-  <span class="nav-tag">AI-Powered</span>
+  <span class="nav-tag">Strategic Intelligence</span>
 </nav>
 
 <main>
@@ -462,9 +129,7 @@
     <p>Translate your business context into structured strategic insights using established consulting methodologies.</p>
   </div>
 
-  <!-- INPUT FORM -->
   <div id="inputSection">
-    <!-- Company Context -->
     <div class="card">
       <div class="card-title"><span class="card-title-dot"></span>Company Context</div>
       <div class="form-grid">
@@ -480,23 +145,23 @@
           <label>Annual Revenue</label>
           <select id="revenue">
             <option value="">Select range</option>
-            <option>Under £1M (Pre-revenue / Early Stage)</option>
-            <option>£1M – £10M (SME)</option>
-            <option>£10M – £50M (Growth Stage)</option>
-            <option>£50M – £250M (Mid-Market)</option>
-            <option>£250M – £1B (Upper Mid-Market)</option>
-            <option>Over £1B (Enterprise)</option>
+            <option value="pre">Under £1M (Pre-revenue / Early Stage)</option>
+            <option value="sme">£1M – £10M (SME)</option>
+            <option value="growth">£10M – £50M (Growth Stage)</option>
+            <option value="mid">£50M – £250M (Mid-Market)</option>
+            <option value="upper">£250M – £1B (Upper Mid-Market)</option>
+            <option value="enterprise">Over £1B (Enterprise)</option>
           </select>
         </div>
         <div class="form-group">
           <label>Growth Stage</label>
           <select id="growthStage">
             <option value="">Select stage</option>
-            <option>Startup / Launch</option>
-            <option>Early Growth</option>
-            <option>Scaling</option>
-            <option>Mature / Optimising</option>
-            <option>Turnaround / Transformation</option>
+            <option value="startup">Startup / Launch</option>
+            <option value="early">Early Growth</option>
+            <option value="scaling">Scaling</option>
+            <option value="mature">Mature / Optimising</option>
+            <option value="turnaround">Turnaround / Transformation</option>
           </select>
         </div>
         <div class="form-group full">
@@ -514,12 +179,11 @@
       </div>
     </div>
 
-    <!-- Technology & Data -->
     <div class="card">
-      <div class="card-title"><span class="card-title-dot"></span>Technology & Data Maturity</div>
+      <div class="card-title"><span class="card-title-dot"></span>Technology &amp; Data Maturity</div>
       <div class="form-grid">
         <div class="form-group full">
-          <label>Digital & Data Maturity <span style="font-weight:300;color:var(--text-secondary)">(1 = spreadsheets & manual; 10 = AI-native, real-time data)</span></label>
+          <label>Digital &amp; Data Maturity <span style="font-weight:300;color:var(--text-secondary)">(1 = spreadsheets &amp; manual; 10 = AI-native, real-time data)</span></label>
           <div class="maturity-row">
             <input type="range" id="maturity" min="1" max="10" value="5" oninput="document.getElementById('maturityVal').textContent=this.value">
             <span class="maturity-val" id="maturityVal">5</span>
@@ -542,7 +206,6 @@
       </div>
     </div>
 
-    <!-- Competitive Landscape -->
     <div class="card">
       <div class="card-title"><span class="card-title-dot"></span>Competitive Landscape</div>
       <div class="form-grid">
@@ -550,36 +213,35 @@
           <label>Competitive Position</label>
           <select id="compPosition">
             <option value="">Select position</option>
-            <option>Market Leader</option>
-            <option>Strong Challenger</option>
-            <option>Niche Player</option>
-            <option>Follower</option>
-            <option>Disruptor / New Entrant</option>
+            <option value="leader">Market Leader</option>
+            <option value="challenger">Strong Challenger</option>
+            <option value="niche">Niche Player</option>
+            <option value="follower">Follower</option>
+            <option value="disruptor">Disruptor / New Entrant</option>
           </select>
         </div>
         <div class="form-group">
           <label>Primary Threat</label>
           <select id="threat">
             <option value="">Select primary threat</option>
-            <option>Big Tech Encroachment</option>
-            <option>Low-cost competitors</option>
-            <option>AI-native startups</option>
-            <option>Industry consolidation / M&A</option>
-            <option>Regulation / compliance</option>
-            <option>Customer disintermediation</option>
-            <option>Talent competition</option>
+            <option value="bigtech">Big Tech Encroachment</option>
+            <option value="lowcost">Low-cost competitors</option>
+            <option value="ainative">AI-native startups</option>
+            <option value="consolidation">Industry consolidation / M&amp;A</option>
+            <option value="regulation">Regulation / compliance</option>
+            <option value="disintermediation">Customer disintermediation</option>
+            <option value="talent">Talent competition</option>
           </select>
         </div>
         <div class="form-group full">
-          <label>Competitors & Disruptors (optional)</label>
+          <label>Competitors &amp; Disruptors (optional)</label>
           <input type="text" id="competitors" placeholder="e.g. Salesforce, AWS, a local startup undercutting on price…" />
         </div>
       </div>
     </div>
 
-    <!-- Strategic Focus -->
     <div class="card">
-      <div class="card-title"><span class="card-title-dot"></span>Strategic Priorities & Context</div>
+      <div class="card-title"><span class="card-title-dot"></span>Strategic Priorities &amp; Context</div>
       <div class="form-grid">
         <div class="form-group full">
           <label>Top Strategic Goals <span style="font-weight:300;color:var(--text-secondary)">(select up to 3)</span></label>
@@ -590,34 +252,32 @@
             <div class="chip" onclick="toggleChip(this, 3)">International expansion</div>
             <div class="chip" onclick="toggleChip(this, 3)">Customer retention</div>
             <div class="chip" onclick="toggleChip(this, 3)">New product development</div>
-            <div class="chip" onclick="toggleChip(this, 3)">M&A / partnerships</div>
-            <div class="chip" onclick="toggleChip(this, 3)">Talent & capability</div>
+            <div class="chip" onclick="toggleChip(this, 3)">M&amp;A / partnerships</div>
+            <div class="chip" onclick="toggleChip(this, 3)">Talent &amp; capability</div>
           </div>
         </div>
         <div class="form-group full">
           <label>Additional Context <span style="font-weight:300;color:var(--text-secondary)">(challenges, opportunities, recent events)</span></label>
-          <textarea id="context" placeholder="e.g. We are facing margin pressure due to rising cloud costs and recently lost two enterprise clients to a new AI-native competitor. We have a strong brand but our data infrastructure is fragmented across 4 legacy platforms..."></textarea>
+          <textarea id="context" placeholder="e.g. We face margin pressure from rising cloud costs and recently lost enterprise clients to an AI-native competitor. Our brand is strong but data infrastructure is fragmented across legacy platforms..."></textarea>
         </div>
       </div>
     </div>
 
     <div id="errorMsg" class="error-msg"></div>
     <div class="btn-row">
-      <button class="btn-primary" id="analyseBtn" onclick="runAnalysis()">
+      <button class="btn-primary" onclick="runAnalysis()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         Generate Strategic Analysis
       </button>
     </div>
   </div>
 
-  <!-- LOADING -->
   <div class="loading-state" id="loadingState">
     <div class="spinner"></div>
-    <strong>Generating your strategic analysis…</strong>
+    <strong>Building your strategic analysis…</strong>
     <p>Applying SWOT, Porter's Five Forces, value chain analysis<br>and capability maturity modelling to your inputs.</p>
   </div>
 
-  <!-- RESULTS -->
   <div id="results">
     <div class="results-header">
       <div>
@@ -626,104 +286,389 @@
       </div>
       <button class="btn-outline" onclick="resetForm()">← New Analysis</button>
     </div>
-
-    <!-- Score Cards -->
     <div class="score-grid" id="scoreGrid"></div>
-
-    <!-- Executive Summary -->
     <div class="exec-summary" id="execSummary"></div>
-
-    <!-- Framework Tabs -->
     <div class="tabs">
-      <button class="tab active" onclick="showTab('swot', this)">SWOT Analysis</button>
-      <button class="tab" onclick="showTab('porter', this)">Porter's Five Forces</button>
-      <button class="tab" onclick="showTab('value', this)">Value Chain</button>
-      <button class="tab" onclick="showTab('maturity', this)">Capability Maturity</button>
-      <button class="tab" onclick="showTab('initiatives', this)">Strategic Initiatives</button>
-      <button class="tab" onclick="showTab('investment', this)">Investment Priorities</button>
+      <button class="tab active" onclick="showTab('swot',this)">SWOT Analysis</button>
+      <button class="tab" onclick="showTab('porter',this)">Porter's Five Forces</button>
+      <button class="tab" onclick="showTab('value',this)">Value Chain</button>
+      <button class="tab" onclick="showTab('maturity',this)">Capability Maturity</button>
+      <button class="tab" onclick="showTab('initiatives',this)">Strategic Initiatives</button>
+      <button class="tab" onclick="showTab('investment',this)">Investment Priorities</button>
     </div>
-
     <div id="tabPanels"></div>
   </div>
 </main>
 
 <script>
-// ─── CHIP TOGGLE ───────────────────────────────────────────────────────────
 function toggleChip(el, max) {
-  if (el.classList.contains('selected')) {
-    el.classList.remove('selected');
-    return;
-  }
-  if (max) {
-    const parent = el.parentElement;
-    const selected = parent.querySelectorAll('.selected');
-    if (selected.length >= max) return;
-  }
+  if (el.classList.contains('selected')) { el.classList.remove('selected'); return; }
+  if (max) { const s = el.parentElement.querySelectorAll('.selected'); if (s.length >= max) return; }
   el.classList.add('selected');
 }
-
-function getChips(containerId) {
-  return [...document.querySelectorAll(`#${containerId} .chip.selected`)].map(c => c.textContent);
+function getChips(id) {
+  return [...document.querySelectorAll('#'+id+' .chip.selected')].map(c => c.textContent.trim());
 }
-
-// ─── TAB SWITCHING ──────────────────────────────────────────────────────────
 function showTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.framework-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
-  const panel = document.getElementById('panel-' + name);
-  if (panel) panel.classList.add('active');
+  const p = document.getElementById('panel-'+name);
+  if (p) p.classList.add('active');
 }
-
-// ─── RESET ──────────────────────────────────────────────────────────────────
 function resetForm() {
   document.getElementById('results').classList.remove('visible');
   document.getElementById('inputSection').style.display = 'block';
   document.getElementById('loadingState').classList.remove('visible');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-// ─── RENDER HELPERS ─────────────────────────────────────────────────────────
+function pick(arr, n) {
+  const out = [], copy = [...arr.filter(Boolean)];
+  while (out.length < n && copy.length) { const i = Math.floor(Math.random()*copy.length); out.push(copy.splice(i,1)[0]); }
+  return out;
+}
 function renderItem(text, colorClass) {
-  const parts = text.split(':');
-  if (parts.length > 1) {
-    return `<div class="insight-item ${colorClass}"><strong>${parts[0].trim()}</strong>${parts.slice(1).join(':').trim()}</div>`;
-  }
+  const idx = text.indexOf(':');
+  if (idx > 0 && idx < 65) return `<div class="insight-item ${colorClass}"><strong>${text.slice(0,idx).trim()}</strong>${text.slice(idx+1).trim()}</div>`;
   return `<div class="insight-item ${colorClass}">${text}</div>`;
 }
-
 function renderSection(title, items, colorClass, tagText, tagClass) {
-  return `
-    <div class="insight-section">
-      <h3>${title} <span class="tag ${tagClass}">${tagText}</span></h3>
-      <div class="insight-items">
-        ${items.map(i => renderItem(i, colorClass)).join('')}
-      </div>
-    </div>`;
+  return `<div class="insight-section"><h3>${title} <span class="tag ${tagClass}">${tagText}</span></h3><div class="insight-items">${items.map(i=>renderItem(i,colorClass)).join('')}</div></div>`;
 }
-
 function renderTimeline(short, mid) {
-  let html = `<div class="insight-section"><h3>Strategic Roadmap</h3><div class="timeline">`;
-  short.forEach(i => {
-    const parts = i.split(':');
-    html += `<div class="timeline-item">
-      <span class="timeline-badge badge-short">0–12 months</span>
-      <div class="timeline-content">${parts.length > 1 ? `<strong>${parts[0].trim()}</strong>${parts.slice(1).join(':').trim()}` : i}</div>
-    </div>`;
-  });
-  mid.forEach(i => {
-    const parts = i.split(':');
-    html += `<div class="timeline-item">
-      <span class="timeline-badge badge-mid">2–3 years</span>
-      <div class="timeline-content">${parts.length > 1 ? `<strong>${parts[0].trim()}</strong>${parts.slice(1).join(':').trim()}` : i}</div>
-    </div>`;
-  });
-  html += `</div></div>`;
-  return html;
+  let h = `<div class="insight-section"><h3>Strategic Roadmap</h3><div class="timeline">`;
+  const mkItem = (i, cls, label) => {
+    const idx = i.indexOf(':');
+    const body = (idx > 0 && idx < 65) ? `<strong>${i.slice(0,idx).trim()}</strong>${i.slice(idx+1).trim()}` : i;
+    return `<div class="timeline-item"><span class="timeline-badge ${cls}">${label}</span><div class="timeline-content">${body}</div></div>`;
+  };
+  short.forEach(i => h += mkItem(i,'badge-short','0–12 months'));
+  mid.forEach(i => h += mkItem(i,'badge-mid','2–3 years'));
+  return h + `</div></div>`;
 }
 
-// ─── MAIN ANALYSIS ──────────────────────────────────────────────────────────
-async function runAnalysis() {
+function generateAnalysis(inp) {
+  const { industry, segment, revenue, growthStage, maturity, compPos, threat, competitors, context, opModel, techChallenges, goals } = inp;
+  const mat = parseInt(maturity);
+  const isLow = mat <= 3, isMid = mat >= 4 && mat <= 6, isHigh = mat >= 7;
+  const ctx = (industry+' '+segment+' '+context+' '+competitors).toLowerCase();
+  const has = (...kw) => kw.some(k => ctx.includes(k));
+
+  const isFinance   = has('financial','finance','bank','insurance','fintech','lending','payment','wealth','invest');
+  const isRetail    = has('retail','ecommerce','e-commerce','consumer','fmcg','d2c','dtc','fashion','shop');
+  const isHealth    = has('health','healthcare','pharma','medical','clinical','nhs','life science');
+  const isTech      = has('tech','software','saas','cloud','platform','digital','data','ai ','ml ','api');
+  const isMedia     = has('media','publishing','content','advertising','marketing','adtech');
+  const isLogistics = has('logistics','supply chain','transport','shipping','freight','warehouse');
+  const isManufact  = has('manufactur','industrial','engineering','production','factory');
+  const isEnergy    = has('energy','utility','utilities','power','renewab','oil','gas');
+  const isPublicSec = has('government','public sector','council','nhs','education','charity','nonprofit');
+  const isPlatform  = opModel.includes('Platform / Marketplace');
+  const isSaaS      = opModel.includes('SaaS / Subscription');
+  const isDataDriven= opModel.includes('Data-driven') || has('data');
+  const hasLegacy   = techChallenges.includes('Legacy systems / tech debt');
+  const hasSilos    = techChallenges.includes('Data silos');
+  const hasAIGap    = techChallenges.includes('AI / ML capability gap');
+  const hasCloud    = techChallenges.includes('Cloud migration');
+  const hasCyber    = techChallenges.includes('Cybersecurity exposure');
+  const hasTalent   = techChallenges.includes('Talent shortage');
+  const hasLockIn   = techChallenges.includes('Vendor lock-in');
+  const hasDQ       = techChallenges.includes('Poor data quality');
+  const isLeader    = compPos==='leader', isChallenger=compPos==='challenger';
+  const isNiche     = compPos==='niche',  isDisruptor=compPos==='disruptor';
+  const goalRevenue = goals.includes('Revenue growth');
+  const goalCost    = goals.includes('Cost reduction');
+  const goalAI      = goals.includes('AI / automation adoption');
+  const goalExpand  = goals.includes('International expansion');
+  const goalRetain  = goals.includes('Customer retention');
+  const goalProduct = goals.includes('New product development');
+  const goalMA      = goals.includes('M&A / partnerships');
+  const goalTalent  = goals.includes('Talent & capability');
+  const isEnterprise= revenue==='enterprise'||revenue==='upper';
+  const isSME       = revenue==='sme'||revenue==='pre'||revenue==='growth';
+  const isMature    = growthStage==='mature'||growthStage==='turnaround';
+  const threatAI    = threat==='ainative'||threat==='bigtech';
+  const threatCost  = threat==='lowcost';
+  const threatReg   = threat==='regulation';
+  const threatDis   = threat==='disintermediation';
+
+  // SCORES
+  let opp=55, risk=45, ready=50;
+  if (isHigh){opp+=15;ready+=15;} else if (isLow){risk+=20;ready-=15;}
+  if (isMid){opp+=5;}
+  if (isLeader){opp+=10;ready+=8;} else if (isDisruptor){opp+=12;risk+=8;}
+  if (isSME){risk+=8;} else if (isEnterprise){ready+=10;}
+  if (hasLegacy){risk+=8;ready-=8;} if (hasSilos){risk+=5;ready-=5;}
+  if (hasCyber){risk+=10;} if (hasTalent){risk+=6;ready-=5;}
+  if (goalAI){opp+=8;} if (goalRevenue){opp+=5;}
+  if (threatAI){risk+=8;} if (threatReg){risk+=7;}
+  if (isTech||isSaaS){opp+=6;ready+=5;} if (isFinance){ready+=5;}
+  opp=Math.min(96,Math.max(20,opp)); risk=Math.min(96,Math.max(15,risk)); ready=Math.min(96,Math.max(15,ready));
+
+  const industryLabel = industry || (isFinance?'Financial Services':isRetail?'Retail & Consumer':isHealth?'Healthcare':isTech?'Technology':isMedia?'Media & Marketing':isLogistics?'Logistics & Supply Chain':isManufact?'Manufacturing':isEnergy?'Energy & Utilities':isPublicSec?'Public Sector':'your sector');
+  const segLabel = segment||(isPlatform?'platform marketplace':isSaaS?'SaaS subscription':isDataDriven?'data-driven business':'business');
+
+  // EXECUTIVE SUMMARY
+  const summaries = [
+    `Operating in ${industryLabel}, this organisation faces a pivotal strategic inflection point where digital maturity — currently rated ${mat}/10 — will increasingly determine competitive survivability. ${isLeader?'As market leader, the primary imperative is defending margin while accelerating AI-led efficiency gains before challengers close the gap.':isChallenger?'As a strong challenger, the window to close the capability gap is narrowing and bold investment in differentiated technology is required.':isDisruptor?'As a new entrant, speed of execution and targeted disruption of incumbents\' weakest value chain segments will be decisive.':'Establishing clear strategic differentiation before AI-native competitors consolidate their position is now urgent.'} ${goalAI?'AI and automation adoption sits at the centre of the near-term strategic agenda and should be treated as a capital-priority programme rather than a series of isolated experiments.':goalRevenue?'Revenue growth ambitions must be underpinned by a systematic approach to technology-enabled product and service innovation.':'Strategic investment decisions over the next 12–18 months will disproportionately shape competitive position for the rest of the decade.'} The recommendations in this briefing are sequenced to maximise impact within existing constraints while building durable platform capability.`,
+    `This ${industryLabel} ${segLabel} operates with digital maturity at ${mat}/10 — ${isLow?'a level that now represents a material competitive liability as peers accelerate AI and automation programmes and widen the operational efficiency gap.':isMid?'a developing baseline that requires structured acceleration to avoid being outpaced by AI-native entrants rewriting the cost economics of the sector.':'a strong foundation from which to drive compounding advantage through advanced AI, real-time data, and intelligent automation at scale.'} ${hasLegacy?'Legacy technology debt is the single most significant constraint on strategic agility and must be addressed as a board-level programme priority, not an IT housekeeping exercise.':hasSilos?'Fragmented data architecture is preventing the organisation from realising the full commercial value of its data assets and must be resolved as a foundational investment.':''} ${threatAI?'AI-native startups are actively redefining cost structures and customer expectations across the sector — the pace of response must accelerate.':threatCost?'Low-cost competitors are compressing margins and commoditising core offerings, requiring a decisive shift toward higher-value differentiation.':threatReg?'Regulatory change is creating compliance overhead while simultaneously opening new market access opportunities for well-positioned players.':'Market dynamics are shifting at a pace that demands proactive rather than reactive strategic positioning.'} Short-term operational decisions and long-term platform investment must be better aligned to sustain commercial momentum.`,
+    `The strategic picture for this ${isEnterprise?'enterprise-scale':isSME?'growth-stage':'mid-market'} ${industryLabel} organisation is shaped by three converging forces: ${mat<=5?'an urgent need to modernise the technology and data stack before the capability gap becomes structurally disqualifying':'an opportunity to convert existing digital capabilities into defensible competitive advantage and new revenue models'}, ${isLeader?'the obligation to defend market leadership while innovating ahead of the fast-follower pack':'the imperative to close the capability gap with incumbents through targeted investment and disciplined execution'}, and ${goals.length>0?`strategic goals centred on ${goals.slice(0,2).join(' and ').toLowerCase()}`:'the need to clarify and sequence strategic priorities before significant capital allocation commitments are made'}. This briefing identifies the highest-leverage interventions across the value chain and recommends a phased investment roadmap to translate strategic intent into measurable commercial outcomes within a 36-month horizon.`
+  ];
+  const execSummary = summaries[Math.floor(Math.random()*summaries.length)];
+
+  // SWOT
+  const swot = {
+    strengths: pick([
+      isLeader   && 'Market leadership position: Established brand equity, customer relationships, and category authority provide structural advantages in procurement leverage, pricing power, and talent attraction.',
+      isHigh     && 'Advanced digital maturity: A high digital maturity rating signals strong foundational capability to deploy, scale, and iterate AI and automation programmes at speed relative to less mature peers.',
+      isSaaS     && 'Recurring revenue model: Subscription-based revenue provides financial predictability and a compounding platform for upsell, expansion, and net revenue retention motions.',
+      isPlatform && 'Network effect flywheel: Platform and marketplace dynamics create compounding value as the participant base grows, progressively raising switching costs and deepening competitive moat.',
+      isFinance  && 'Regulatory compliance infrastructure: Existing compliance and risk management frameworks represent a costly barrier to entry that well-funded challengers must replicate before competing at scale.',
+      isEnterprise&& 'Enterprise-scale advantages: Scale delivers cost leverage, proprietary data volume, and distribution reach that are difficult for smaller competitors to replicate within a competitive timeline.',
+      isDataDriven&& 'Data asset base: A data-driven operational model positions the organisation to extract disproportionate value from AI and ML investment relative to less data-mature competitors.',
+      isHealth   && 'Clinical and regulatory expertise: Deep domain knowledge in a highly regulated environment creates durable barriers to entry and supports premium positioning with risk-averse enterprise buyers.',
+      isTech     && 'Engineering and technology DNA: Native technology capability enables faster product iteration and reduces reliance on costly external delivery for core platform evolution.',
+      isChallenger&& 'Challenger agility: The combination of meaningful scale with faster decision cycles and cultural willingness to experiment enables faster strategic pivots than the market leader can manage.',
+      goalRetain && 'Strong customer retention focus: Strategic emphasis on retention reflects deep existing relationships that can be systematically leveraged for product expansion, referral, and lifetime value growth.',
+      true       && 'Established supplier and partner relationships: Long-standing commercial relationships provide pricing stability and preferential access during periods of market constraint or capacity shortage.',
+      true       && 'Operational execution capability: Demonstrated ability to deliver at scale provides execution confidence for transformation programmes that require sustained operational change alongside BAU performance.',
+    ], 3),
+    weaknesses: pick([
+      hasLegacy  && 'Technology debt burden: Legacy system architecture constrains agility, inflates operational cost, and diverts engineering capacity from value-creating innovation to maintenance and integration workarounds.',
+      hasSilos   && 'Data fragmentation: Siloed data prevents a unified view of customer behaviour, operational performance, and financial outcomes — directly limiting the quality and reach of AI and analytics programmes.',
+      hasAIGap   && 'AI and ML capability deficit: Insufficient in-house AI engineering and data science capability creates dependency on slower, more expensive external delivery and widens the gap with AI-native competitors.',
+      hasCloud   && 'Incomplete cloud migration: Hybrid on-premise and cloud architecture increases infrastructure complexity, elevates costs, and constrains the deployment of modern AI, data, and developer tooling.',
+      hasCyber   && 'Cybersecurity exposure: Identified security gaps represent material financial and reputational risk exposure, and increasingly represent a qualification barrier in enterprise and public sector procurement.',
+      hasTalent  && 'Critical skills shortage: Gaps in AI engineering, data science, cloud architecture, and product management are directly constraining the pace of strategic execution.',
+      hasLockIn  && 'Vendor lock-in constraints: Dependency on incumbent technology vendors limits negotiating leverage, reduces architectural flexibility, and elevates the cost and risk of strategic technology transitions.',
+      hasDQ      && 'Data quality deficit: Poor underlying data quality is limiting the reliability and business value of analytics and AI outputs — and must be remediated before advanced use cases can be meaningfully deployed.',
+      isLow      && 'Low digital maturity: A digital maturity rating below 4/10 signals that foundational data, cloud, and automation capabilities must be established before advanced AI programmes can be responsibly scaled.',
+      isSME      && 'Capital and resource constraints: Limited capital and organisational bandwidth relative to larger competitors reduces the capacity to execute across multiple strategic initiatives simultaneously at pace.',
+      isMature&&!goalAI && 'Innovation inertia risk: A mature operating model without an active AI and automation agenda risks compounding cost disadvantage as peers deploy efficiency-driving technology at scale.',
+      true       && 'Change absorption capacity: The organisation\'s ability to sustain large-scale transformation alongside normal business operations is a genuine constraint that requires active programme governance.',
+    ], 3),
+    opportunities: pick([
+      goalAI     && 'Generative AI deployment: Applying generative AI to content production, customer service automation, code generation, and internal knowledge management can deliver 20–40% efficiency improvements across targeted functions within 12 months.',
+      goalRevenue && 'Technology-enabled revenue expansion: Productising existing operational capabilities — data, process intelligence, infrastructure — into new service offerings represents a high-margin growth opportunity requiring limited incremental capital.',
+      goalExpand && 'International market expansion: Cloud-native product architecture and digital distribution channels significantly reduce the capital cost of international market entry relative to traditional physical expansion models.',
+      goalProduct && 'AI-accelerated product innovation: AI-assisted development tools and customer data assets can compress product innovation cycles by 40–60%, enabling faster market validation, iteration, and competitive response.',
+      goalRetain && 'Customer lifetime value engineering: AI-powered personalisation, proactive customer success programmes, and predictive churn intervention can materially improve retention rates and expand revenue per customer.',
+      goalMA     && 'Strategic M&A and capability acquisition: Targeted acquisition of AI capability, niche data assets, or adjacent market access can accelerate strategic objectives at lower cost than organic build in a compressing time window.',
+      goalCost   && 'Intelligent automation at scale: RPA, AI-driven workflow automation, and intelligent document processing across back-office and operational functions can reduce cost-to-serve by 15–30% within 18 months.',
+      isFinance  && 'Open finance and embedded services: Regulatory frameworks for open banking and data portability create opportunities to embed financial services into high-traffic third-party customer journeys at scale.',
+      isRetail   && 'Unified commerce personalisation: Integrating online and offline customer data to deliver hyper-personalised experiences can drive measurable improvements in basket value, conversion rate, and repeat purchase frequency.',
+      isHealth   && 'Digital health and remote monitoring: Accelerating demand for virtual care, AI-assisted diagnostics, and remote patient monitoring is creating new care pathway and platform monetisation opportunities.',
+      isPlatform && 'Platform value-added services: Introducing AI-powered analytics, benchmarking, and intelligence services on top of the core platform generates additional revenue per participant at near-zero marginal cost.',
+      isLogistics && 'Supply chain AI optimisation: Predictive demand forecasting, dynamic routing, and AI-driven inventory management represent material opportunities to reduce waste and improve service level economics.',
+      true       && 'Cloud economics transformation: Migrating remaining on-premise workloads to cloud-native architectures can reduce infrastructure costs by 20–40% while simultaneously improving scalability and developer productivity.',
+    ], 3),
+    threats: pick([
+      threatAI   && 'AI-native competitive disruption: Startups unencumbered by legacy architecture are deploying AI-first operating models at significantly lower cost bases, compressing margins and permanently resetting customer expectations.',
+      threatCost && 'Price compression from low-cost entrants: Structural cost advantages held by offshore or AI-automated competitors are commoditising core offerings and progressively eroding pricing power across the sector.',
+      threatReg  && 'Regulatory complexity and cost: Intensifying regulation across AI usage, data governance, and sector-specific compliance is increasing operational overhead and creating execution risk on technology investment programmes.',
+      threatDis  && 'Customer disintermediation: Digital platforms are enabling customers to bypass traditional intermediaries, threatening channel revenue models and the organisation\'s ownership of the end customer relationship.',
+      threat==='bigtech' && 'Big Tech encroachment: Hyperscaler platforms are embedding AI and workflow automation directly into enterprise tooling, compressing the value of standalone solutions and accelerating customer concentration risk.',
+      hasCyber   && 'Cybersecurity and data breach exposure: Increasing sophistication of threat actors, combined with identified security gaps, creates a material risk of operational disruption, regulatory sanction, and reputational damage.',
+      hasLegacy  && 'Technology obsolescence acceleration: The pace of AI and cloud-native innovation is accelerating the strategic depreciation of legacy infrastructure investment and widening the agility gap with technology-forward competitors.',
+      hasTalent  && 'Talent market intensity: Demand for AI, data, and cloud engineering skills significantly exceeds supply, with hyperscalers and well-funded startups competing aggressively on compensation packages that most organisations cannot match.',
+      isEnterprise && 'Organisational inertia at scale: Enterprise governance processes, legacy culture, and stakeholder alignment complexity frequently constrain the pace of strategic change to a rate slower than market evolution demands.',
+      isSME      && 'Access to growth capital: Tightening credit conditions and investor selectivity are increasing the cost of growth capital and limiting investment capacity relative to better-capitalised competitors.',
+      true       && 'Macroeconomic and geopolitical volatility: Inflationary pressure, interest rate uncertainty, and geopolitical trade disruption are creating demand unpredictability and compressing customer investment budgets across most sectors.',
+      true       && 'Vendor and supply chain concentration risk: Dependence on a small number of strategic technology suppliers or platforms creates vulnerability to price escalation, service discontinuation, and geopolitical trade restrictions.',
+    ], 3)
+  };
+
+  // PORTER'S
+  const porter = {
+    competitiveRivalry: pick([
+      isLeader   && `Dominant position under pressure: As market leader in ${industryLabel}, competitive intensity is managed through brand authority and switching costs — but AI investment by challengers is compressing the sustainability of that advantage.`,
+      isChallenger&& 'Intense multi-front rivalry: Competitive dynamics are fierce, with the market leader actively defending share and peer challengers investing heavily in AI-differentiated product and pricing strategies.',
+      isNiche    && 'Protected niche with disruption exposure: Niche positioning reduces direct price competition but creates concentration risk in a narrow market segment increasingly vulnerable to adjacent digital disruption.',
+      isPlatform && 'Network-effect competitive dynamics: Platform rivalry is disproportionately determined by the scale of supply and demand network effects — with first-mover advantage creating compounding gaps between leaders and followers.',
+      isSaaS     && 'Churn-amplified rivalry: SaaS competitive intensity is structurally driven by switching cost depth, integration lock-in, and product innovation velocity — all of which require sustained, compounding investment to sustain.',
+      true       && `Competitive intensity in ${industryLabel} is elevated, with multiple well-resourced incumbents and AI-native entrants competing across price, product capability, and service quality — creating sustained pressure on margin and customer acquisition economics.`,
+      true       && 'AI investment is rapidly becoming a competitive minimum, not a differentiator — organisations that delay meaningful deployment risk structural cost disadvantage that becomes progressively harder to close.',
+    ], 2),
+    supplierPower: pick([
+      hasLockIn  && 'High vendor concentration risk: Dependency on a small number of strategic technology vendors creates significant pricing leverage for those suppliers and raises the practical cost and complexity of switching.',
+      hasCloud   && 'Hyperscaler dependency growth: As cloud adoption deepens, concentration risk with AWS, Azure, or Google Cloud compounds — requiring deliberate multi-cloud or hybrid strategies to preserve commercial leverage.',
+      isManufact && 'Raw material supply vulnerability: Supplier concentration in key input materials creates cost structure volatility and production continuity exposure that macroeconomic or geopolitical disruption can rapidly amplify.',
+      hasTalent  && 'Labour market as high-power supplier: In AI, data, and cloud engineering roles, the talent market functions as a constrained, high-power supplier — candidates routinely hold multiple competitive offers and command significant compensation premium.',
+      true       && 'Technology platform suppliers hold moderate-to-high power, particularly where proprietary APIs, data formats, and long-term contracts restrict the practical ability to switch without significant disruption to operations.',
+      true       && 'SaaS vendor proliferation risk: The accumulation of SaaS subscriptions across the organisation creates a fragmented supply base with elevated aggregate cost and complexity, even where individual vendor power appears limited.',
+    ], 2),
+    buyerPower: pick([
+      isEnterprise&& 'Enterprise buyer leverage: Large enterprise customers exercise significant procurement power through structured RFP processes, volume negotiation, and the credible threat of multi-vendor competition.',
+      isSME      && 'High SME price sensitivity: Smaller business customers have lower switching costs and higher price sensitivity, requiring a compelling and consistently communicated value proposition to defend premium positioning.',
+      isPlatform && 'Multi-homing amplifies buyer power: Marketplace participants can simultaneously access competing platforms at near-zero cost, limiting the ability to enforce exclusivity or extract margin through pricing.',
+      isSaaS     && 'Reducing switching friction: Buyer power in SaaS markets is increasing as integration middleware, data portability tools, and migration support from competitors progressively reduce the practical cost of switching.',
+      isRetail   && 'Consumer price transparency: Digital comparison tools have dramatically increased buyer information advantage, enabling consumers to switch suppliers at near-zero cost and compressing effective pricing power.',
+      true       && 'Buyer power is structurally increasing across most markets as procurement teams gain access to better market intelligence, reference pricing, and competitive alternatives — requiring stronger differentiation to sustain margin.',
+    ], 2),
+    threatOfSubstitutes: pick([
+      threatAI   && 'AI-native solution substitution: AI-first products are increasingly capable of replicating the functional value of traditional service and software offerings at a fraction of the cost — representing an accelerating structural substitution threat.',
+      threatDis  && 'Direct channel disintermediation: Digital platforms and self-serve models are enabling customers to access substitute value through channels that bypass traditional intermediaries, eroding channel revenue and relationship ownership.',
+      isMedia    && 'Content format substitution: Traditional media formats face accelerating substitution by social platforms, streaming services, and AI-generated content — fundamentally disrupting audience aggregation and monetisation models.',
+      isFinance  && 'Embedded and decentralised finance substitution: Traditional financial products face progressive substitution from embedded finance providers, robo-advisors, and digital-native financial services built into high-traffic consumer platforms.',
+      isHealth   && 'Digital therapeutics and remote care substitution: AI-assisted self-management tools, remote monitoring, and virtual care models are substituting for traditional in-person care pathways, particularly in lower-acuity segments.',
+      true       && 'The pace of AI-driven innovation is compressing the time available to incumbents to respond to emerging substitute solutions — organisations must actively monitor adjacent AI application development as a strategic early warning signal.',
+      true       && 'Open-source AI tooling and low-code development platforms are lowering the technical barrier for substitute offerings to reach market quality thresholds — increasing both the frequency and the breadth of substitution exposure.',
+    ], 2),
+    threatOfNewEntrants: pick([
+      isDisruptor && 'Barriers actively eroding: Cloud infrastructure, open-source AI, and as-a-service business models have structurally reduced the capital and capability requirements for new market entry across most sectors.',
+      hasLegacy  && 'Legacy as a two-sided barrier: While legacy systems represent a replication cost for incumbents, they simultaneously create a decisive agility advantage for new entrants building without inherited technical debt and organisational complexity.',
+      isFinance  && 'Regulatory barriers with sandbox erosion: Licensing and capital adequacy requirements create significant entry barriers — but regulatory sandbox programmes and open banking mandates are progressively lowering the threshold for fintech challengers.',
+      isTech     && 'Minimal capital entry barriers in software: AI-assisted development and cloud-native deployment have dramatically reduced the cost and time to build minimum viable technology products — accelerating new entrant emergence across all software segments.',
+      isEnterprise && 'Enterprise trust as a diminishing moat: Long sales cycles and compliance requirements create entry barriers for new players targeting enterprise customers — but well-funded AI vendors are building credibility and reference accounts faster than historical norms.',
+      true       && 'Continued venture investment in AI-native B2B software is funding well-resourced new entrants capable of targeting high-margin, underserved segments of incumbent value chains with precision.',
+      true       && 'Proprietary data assets and defensible network effects are the most durable barriers to entry available in the current environment — organisations that do not actively invest in building these moats risk displacement by better-resourced entrants.',
+    ], 2)
+  };
+
+  // VALUE CHAIN
+  const valueChain = {
+    primaryActivities: pick([
+      isRetail   && 'Customer acquisition and merchandising: AI-powered demand forecasting, dynamic pricing, and personalised merchandising are the primary value-creating levers in retail — and represent the largest opportunity for competitive differentiation.',
+      isFinance  && 'Underwriting, pricing, and risk assessment: ML-driven models are achieving materially superior predictive accuracy versus traditional scoring methods — creating both a quality and cost advantage for early adopters in underwriting and lending.',
+      isHealth   && 'Clinical pathway and care delivery: AI-assisted decision support, automated administrative workflows, and remote monitoring are reducing cost-per-episode while improving outcomes — directly transforming the economics of primary care delivery.',
+      isSaaS     && 'Product development and release velocity: AI-assisted coding, automated testing, and CI/CD pipeline maturity are the primary competitive levers in SaaS product delivery — determining iteration speed and the pace of innovation relative to competitors.',
+      isPlatform && 'Matching, discovery, and recommendation: The quality and sophistication of supplier-buyer matching algorithms is the primary value-creation activity on marketplace platforms — directly driving liquidity, take rate, and participant retention.',
+      isLogistics && 'Routing, fulfilment, and last-mile delivery: AI-driven dynamic routing, predictive delivery windows, and automated exception management are the primary cost and service differentiation activities in logistics operations.',
+      isManufact && 'Production scheduling, quality, and throughput: AI-powered predictive maintenance, real-time quality monitoring, and autonomous scheduling optimisation are transforming the unit economics of manufacturing primary activities.',
+      true       && 'Sales and customer engagement: AI-powered CRM, next-best-action recommendations, and automated lead qualification can improve sales productivity by 25–40% — making this primary activity a priority for intelligent augmentation.',
+      true       && 'Service delivery and fulfilment: End-to-end digitisation of service delivery workflows reduces handling cost, improves accuracy, and enables real-time performance visibility — directly impacting margin in the core delivery activity.',
+    ], 3),
+    supportActivities: pick([
+      true       && 'Technology infrastructure and architecture: Transitioning from legacy on-premise to cloud-native, API-first architecture is the foundational support activity that determines the pace and cost of all downstream AI and automation deployment.',
+      hasTalent  && 'Human capital and capability development: Building internal AI and data literacy through structured upskilling, embedded learning, and strategic hiring is the support activity most directly constraining current transformation pace.',
+      hasSilos   && 'Data governance and platform architecture: Establishing a unified data platform with clear ownership, quality standards, lineage tracking, and access control is the prerequisite support activity for all enterprise AI and analytics use cases.',
+      hasCyber   && 'Information security and compliance: Elevating cybersecurity to a strategic board-level support function — with proactive threat management, continuous compliance monitoring, and security-by-design product standards — is essential as the digital attack surface expands.',
+      isEnterprise && 'Enterprise architecture and vendor governance: Rationalising the technology vendor portfolio and establishing clear architectural standards reduces operational complexity, total cost of ownership, and integration failure risk across the support layer.',
+      true       && 'Finance and performance management: Integrating real-time operational data into financial planning and analysis enables more agile capital allocation and reduces the lag between strategic intent and measurable investment deployment.',
+      true       && 'Procurement and supply chain management: AI-assisted spend analytics, contract intelligence, and supplier risk monitoring can reduce procurement costs by 8–15% while improving supply resilience — a frequently underinvested support activity with high leverage.',
+    ], 3),
+    valueLeakage: pick([
+      hasSilos   && 'Data fragmentation leakage: Siloed systems are creating decision-making delay, duplicate management cost, and an inability to realise cross-functional AI use cases — representing both a direct operational cost and a substantial compounding opportunity cost.',
+      hasLegacy  && 'Legacy friction and workaround cost: Manual workarounds, data re-keying, and integration complexity driven by legacy architecture create significant hidden operational cost and slow the pace of strategic programme delivery.',
+      hasDQ      && 'Data quality erosion: Poor data quality is propagating downstream errors across pricing decisions, customer communications, and operational reporting — with the aggregate cost of bad data typically 3–5x the cost of remediation investment.',
+      hasTalent  && 'Skills vacancy execution drag: Unfilled critical roles in AI, data, and cloud engineering are directly delaying transformation programmes and creating a compounding strategic cost as competitors advance their capability positions.',
+      hasAIGap   && 'AI adoption lag cost: Every quarter of delayed AI deployment represents the full cost of manual processes being borne while competitors extract compounding efficiency and quality gains — widening the unit economics gap.',
+      isEnterprise && 'Governance and overhead drag: Enterprise-scale organisational complexity — in procurement, change management, and stakeholder alignment — is creating execution friction and delivery delay that more agile competitors systematically avoid.',
+      threatCost && 'Margin leakage from pricing rigidity: Inability to dynamically price or optimise cost-to-serve is causing margin erosion in segments where low-cost competitors are aggressively targeting price-sensitive customer cohorts.',
+      true       && 'Marketing attribution inefficiency: Without AI-powered multi-touch attribution and channel optimisation, marketing spend is likely over-allocated to less efficient acquisition channels — creating direct and measurable P&L leakage.',
+      true       && 'Programme portfolio dilution: Concurrent transformation initiatives without disciplined sequencing and portfolio governance are a common source of cost overrun, delivery delay, and organisational capacity leakage across similar organisations.',
+    ], 2)
+  };
+
+  // CAPABILITY MATURITY
+  const matLabel = isLow?'Initial (Level 1–2)':isMid?'Developing (Level 3–4)':'Advanced (Level 4–5)';
+  const capabilityMaturity = {
+    currentState: pick([
+      `Data and analytics maturity: Currently rated ${mat}/10 (${matLabel}). ${isLow?'Analytics is largely reactive and descriptive — reporting on historical events rather than predicting future states or prescribing optimal actions.':isMid?'Reporting and dashboards are established but predictive modelling and AI-driven analytics remain nascent and unevenly deployed across the organisation.':'Advanced analytics and ML models are deployed across key operational decisions, with an emerging enterprise AI platform capability and productionised pipelines.'}`,
+      hasLegacy && `Technology architecture: Core systems are assessed at ${matLabel}, with legacy infrastructure constraining API integration capability, data accessibility, and the deployment of modern AI and cloud-native tooling at scale.`,
+      hasTalent && `AI and data talent: Current team capability is ${isLow?'limited to generalist analytical roles — specialist data science, ML engineering, and AI product management skills are largely absent from the in-house team.':isMid?'developing, with small data science functions operating in relative isolation from product engineering and business strategy decision-makers.':'concentrated in pockets of excellence, requiring both scaling and better integration with business functions to convert capability into commercial outcomes.'}`,
+      hasSilos  && 'Data integration and governance: Data remains managed within functional silos with limited cross-organisational visibility or governance — preventing the unified customer, operational, and financial views that enterprise AI programmes require to function reliably.',
+      hasCyber  && 'Cybersecurity posture: Current security controls are at a developing maturity level, with identified gaps in continuous threat monitoring, incident response planning, and third-party vendor risk management.',
+      `Cloud and infrastructure: Cloud adoption is ${mat<=3?'at an early stage, with most production workloads on-premise and no formalised cloud migration strategy or architecture standards.':mat<=6?'in a hybrid transition, with legacy and cloud systems coexisting at increasing operational complexity and cost.':'well advanced, with a cloud-native infrastructure providing the scalable, elastic capacity required for AI and data platform investment to compound efficiently.'}`,
+      `Process automation: Automation maturity is ${isLow?'low — most operational processes remain manual, creating significant headroom for efficiency gain through targeted RPA and workflow automation.':isMid?'developing, with RPA deployed in select back-office functions but without an enterprise-wide automation strategy or delivery framework.':'advanced, with intelligent process automation embedded across core operations and a dedicated centre of excellence governing continuous improvement.'}`,
+    ], 3),
+    targetState: pick([
+      'Unified data and AI platform: A cloud-native, API-first data platform providing governed, real-time access to unified customer, operational, and financial data — enabling production AI use cases to be deployed and scaled across the enterprise.',
+      `AI-embedded operations: ${goalAI?'AI and automation embedded in core workflows across sales, service, finance, and operations — delivering measurable efficiency gains and enabling predictive, data-driven decision-making at every level.':'Key operational decisions systematically supported by AI-powered recommendations, anomaly detection, and predictive models — reducing manual cognitive load and improving outcome quality.'}`,
+      'Cloud-native technology architecture: Full migration to a cloud-native stack with multi-cloud resilience, infrastructure-as-code, automated scaling, and the developer environment needed to support rapid AI and product deployment cycles.',
+      goalTalent && 'Internal AI Centre of Excellence: A fully operational in-house AI and data Centre of Excellence — with embedded engineers, data scientists, and business translators — accelerating internal delivery and progressively reducing external vendor dependency.',
+      'Advanced cybersecurity posture: A proactive threat intelligence and automated detection capability, continuous compliance monitoring, and a security-by-design culture embedded in every product and technology delivery process.',
+      'Intelligent end-to-end automation: Comprehensive process automation across all high-volume, rule-based workflows — with AI-powered exception handling, self-optimising pipelines, and continuous improvement governance built into the operating model.',
+      'Real-time customer intelligence platform: A 360-degree customer data platform enabling personalised engagement at scale, AI-driven propensity and churn modelling, and automated next-best-action delivery across all customer touchpoints.',
+    ], 3),
+    gaps: pick([
+      hasAIGap   && 'AI engineering capability gap: The distance between current and target AI capability cannot be closed through training alone — a structured external hiring programme for ML engineers, data scientists, and AI product managers must run in parallel with upskilling.',
+      hasLegacy  && 'Architectural modernisation programme gap: The transition from legacy to cloud-native architecture requires a multi-year capital commitment, clear decommissioning milestones, and active business engagement to manage the delivery and operational risk of migration.',
+      hasSilos   && 'Data integration investment gap: Building a unified data layer from fragmented source systems requires significant data engineering resource, robust metadata management, and strong data governance to sustain quality and trust at enterprise scale.',
+      hasDQ      && 'Data quality remediation gap: Poor data quality at source must be addressed through automated validation, data stewardship governance, and root-cause remediation before downstream AI and analytics programmes can reliably deliver business value.',
+      hasTalent  && 'Talent pipeline and capability gap: The current workforce profile lacks sufficient AI, data, and cloud depth to execute the target capability roadmap at speed — necessitating a parallel strategy across hiring, reskilling, and strategic partnership with specialist delivery partners.',
+      hasCyber   && 'Cybersecurity maturity uplift gap: Closing identified security gaps requires immediate investment in threat detection tooling, incident response capability, and security architecture review — with a programme to achieve target posture within 12 months.',
+      isMid      && 'Analytics diffusion gap: Existing analytical capability is concentrated in specific teams rather than embedded across business functions — a structured diffusion strategy, including self-serve tooling and embedded analytics training, is required to scale impact.',
+      true       && 'Change management and adoption gap: Technology and capability investment without a formal change management programme routinely underdelivers on realised value — leadership alignment, adoption measurement, and communication cadence must be designed in from programme initiation.',
+      true       && 'Strategic-to-capital alignment gap: Current technology and data investment decisions do not appear fully governed by strategic priority — a portfolio governance process with clear prioritisation criteria should be established to ensure capital flows to highest-impact, sequenced programmes.',
+    ], 3)
+  };
+
+  // INITIATIVES
+  const short = pick([
+    goalAI     && 'AI Proof-of-Value Programme: Identify 3–5 high-impact, tractable AI use cases (e.g. customer service automation, intelligent document processing, demand forecasting) and deliver measurable pilots within 90 days — building internal evidence, confidence, and the business case for scale investment.',
+    hasLegacy  && 'Legacy System Audit and Modernisation Roadmap: Commission a full technical debt and dependency audit, producing a costed modernisation roadmap with prioritised decommissioning milestones, risk-rated migration pathways, and a 3-year funding requirement.',
+    hasSilos   && 'Unified Data Layer Initiative: Begin consolidation of the highest-value data domains onto a single governed platform — prioritising the customer and operational data required to power the first wave of AI use cases within 6 months.',
+    hasDQ      && 'Data Quality Remediation Sprint: Deploy data profiling and quality monitoring tooling to quantify the scope of quality issues at source, then implement automated validation rules, stewardship ownership, and remediation SLAs within 60 days.',
+    hasCyber   && 'Cybersecurity Gap Remediation Programme: Execute immediate remediation of critical vulnerability findings, establish a security operations monitoring capability, and complete a third-party penetration test — with a 90-day closure plan for all high-severity findings.',
+    hasTalent  && 'AI and Data Talent Acquisition Sprint: Launch a targeted external hiring campaign for 3–5 senior AI, data, and cloud engineering roles while simultaneously activating an internal AI literacy programme to upskill the existing workforce in parallel.',
+    goalCost   && 'Intelligent Automation Quick-Win Delivery: Map and prioritise the 10 highest-volume manual process candidates for automation, then deliver RPA or AI-assisted automation for the three most tractable — targeting a 20–30% efficiency improvement within 6 months.',
+    goalRetain && 'Customer Health Scoring Deployment: Design and deploy a data-driven customer health and churn risk scoring model to identify at-risk accounts, enabling proactive retention interventions before churn events occur in the current quarter.',
+    goalProduct && 'AI-Assisted Product Discovery Sprint: Establish a time-boxed product discovery process using AI-assisted customer insight analysis to surface and validate the two or three highest-value product enhancements or adjacent offerings for prototype development.',
+    true       && 'Strategic Priorities Alignment Workshop: Facilitate a senior leadership session to agree the top three strategic priorities, sequencing logic, ownership accountability, and capital allocation framework — creating the decision-making foundation for all subsequent programme investment.',
+    true       && 'Technology Vendor Portfolio Rationalisation: Audit current technology spend for duplication, contract overlap, and strategic misalignment — targeting 10–15% cost reduction through vendor consolidation and renegotiation within the next 12 months.',
+    goalMA     && 'Strategic Partnership Pipeline Development: Identify and qualify 5–10 partnership or acquisition targets aligned to capability, data, or market access gaps — progressing the top two to commercial term-sheet stage within 6 months.',
+  ], 3);
+
+  const mid = pick([
+    'AI and Data Platform at Enterprise Scale: Build and operationalise a cloud-native AI and data platform supporting 10+ production use cases, with embedded governance, model monitoring, automated retraining pipelines, and a self-serve data layer for business users — creating a compounding capability platform.',
+    goalExpand && 'International Market Entry Programme: Execute market entry into one priority international market using a digital-first, asset-light operating model — leveraging existing technology platforms to minimise capital commitment and accelerate path to profitability.',
+    hasLegacy  && 'Core System Modernisation Programme: Complete migration of the highest-risk legacy core systems to cloud-native, API-first architecture — eliminating the primary constraint on organisational agility, developer productivity, and AI deployment velocity.',
+    goalProduct && 'Next-Generation AI-Native Product Portfolio: Develop and commercially launch 2–3 AI-native product or service offerings that would be architecturally impossible without the platform investments made in Year 1 — establishing a durable, defensible competitive moat.',
+    goalTalent && 'AI Centre of Excellence at Full Capability: Establish a fully operational Centre of Excellence with embedded delivery squads, a productionised AI development framework, executive sponsorship, and a live pipeline of commercially deployed AI applications across the business.',
+    goalMA     && 'Strategic Acquisition Execution: Complete a targeted acquisition or deep commercial partnership with an organisation providing complementary AI, data, or market access capability — accelerating strategic objectives by 12–18 months versus organic build timeline.',
+    isPlatform && 'Platform Ecosystem and Developer Programme: Launch a developer API and third-party partner programme to extend the platform into adjacent verticals — building network effects, data flywheels, and ecosystem revenue streams that compound competitive position over time.',
+    goalCost   && 'Enterprise-Wide Automation Programme: Deploy intelligent process automation across the full back-office and operational function suite — targeting a sustained 20–35% reduction in cost-to-serve and redeploying freed capacity to higher-value activities.',
+    goalRetain && 'Predictive Customer Experience Platform: Deploy a real-time personalisation engine and next-best-action recommendation system across all customer touchpoints — using AI to drive measurable improvements in NPS, retention rate, and customer lifetime value.',
+    true       && 'Product-Centric Technology Operating Model: Transition from project-based IT delivery to a product-centric, agile operating model — with engineering and data capabilities embedded within business functions for faster iteration cycles and clearer commercial accountability.',
+    true       && 'AI Governance and Ethics Framework: Establish a board-level AI governance framework covering model explainability requirements, responsible AI deployment standards, bias monitoring, and data privacy-by-design architecture — building trust with customers, regulators, and institutional investors.',
+  ], 3);
+
+  const strategicInitiatives = { shortTerm: short, midTerm: mid };
+
+  // INVESTMENT PRIORITIES
+  const investmentPriorities = {
+    aiData: pick([
+      'Unified Customer Data Platform (CDP): Investment in a CDP consolidating behavioural, transactional, and demographic data into a governed, unified profile — the foundational enabler for AI personalisation, churn prediction, and lifetime value optimisation at scale.',
+      'Cloud-native data lakehouse architecture: A modern data lakehouse platform (e.g. Databricks, Snowflake, or BigQuery) providing the scalable, governed, low-latency data foundation required for production AI, advanced analytics, and self-serve business intelligence.',
+      'MLOps and AI lifecycle infrastructure: Investment in ML platform tooling covering model training, versioning, deployment, real-time monitoring, and automated retraining — accelerating the path from AI prototype to reliable production at enterprise scale.',
+      hasDQ && 'Data quality and observability tooling: Automated data quality monitoring and pipeline observability platforms to detect and remediate data issues before they propagate into AI outputs, dashboards, or operational decisions — protecting ROI on all downstream analytics investment.',
+      'Generative AI integration layer: Structured integration of foundation model capabilities into internal workflows — prioritising customer service automation, internal knowledge management, code generation, and document intelligence as the first wave of commercial deployment.',
+      isFinance && 'Real-time transaction analytics and risk platform: Investment in low-latency streaming data infrastructure for real-time fraud detection, credit risk monitoring, and automated regulatory reporting — a high-value, high-urgency investment for financial services.',
+      'Self-serve BI and embedded analytics: Modern business intelligence tooling with self-serve data access for business users — reducing analytical bottlenecks on data teams and enabling faster, more decentralised decision cycles across the organisation.',
+    ], 2),
+    automation: pick([
+      'Enterprise RPA and intelligent automation programme: Deployment of RPA and intelligent automation tooling across high-volume back-office processes — prioritising accounts payable, HR onboarding, compliance reporting, and routine customer communications for the first delivery wave.',
+      goalCost && 'AI-powered contact centre and service automation: Intelligent virtual agents, AI-assisted agent tooling, and automated resolution routing to deflect routine enquiries and reduce average handling time — with a target of 25–40% service cost reduction in year one.',
+      'Intelligent document processing platform: AI-powered extraction, classification, and validation of data from unstructured documents — contracts, invoices, applications, and regulatory forms — eliminating manual data entry and reducing end-to-end processing time from days to minutes.',
+      isLogistics && 'Logistics optimisation and dynamic routing: AI-driven platform for real-time route optimisation, load planning, predictive demand, and delivery exception management — targeting measurable reduction in fuel cost, asset idle time, and late delivery rates.',
+      isManufact && 'Predictive maintenance and automated quality inspection: IoT sensor integration with ML-powered anomaly detection to predict equipment failures before they occur and automate quality inspection at production line speed — reducing unplanned downtime and quality failure cost.',
+      'Finance process and close automation: Automated financial close workflows, AI-assisted variance analysis, and intelligent cash flow forecasting to reduce the finance function cycle time and cost while improving planning accuracy and audit trail completeness.',
+      'HR and workforce management automation: AI-powered recruitment screening, automated onboarding orchestration, and intelligent workforce scheduling to reduce HR processing cost and improve the speed and consistency of the employee experience at scale.',
+    ], 2),
+    talent: pick([
+      hasTalent && 'AI and data engineering hiring programme: Targeted external recruitment for ML engineers, senior data engineers, AI product managers, and analytics translators — addressing the most critical talent bottleneck constraining transformation execution pace and quality.',
+      'Enterprise AI literacy and upskilling: A structured internal training curriculum delivering AI fundamentals, prompt engineering, tool-specific proficiency, and responsible AI practice to the broad workforce — reducing specialist dependency for routine AI-enabled tasks.',
+      'Technology leadership strengthening: Investment in senior technology leadership — CTO, Chief Data Officer, or VP of Engineering — with explicit transformation accountability and the technical credibility to drive large-scale change from the executive level.',
+      goalTalent && 'AI Centre of Excellence establishment: Creating a dedicated internal capability centre to attract high-quality AI and data talent, standardise delivery practices, build reusable assets, and evangelise AI capability and culture across the organisation.',
+      'Change management and adoption investment: Dedicated change management resource and programme budget to drive adoption of new tools, processes, and ways of working — the single most commonly underinvested element of technology transformation programmes, and often the primary determinant of realised value.',
+      'Strategic workforce planning capability: Conducting a formal skills gap analysis against the 3-year capability roadmap to inform systematic make/buy/partner decisions on talent — moving from reactive hiring to deliberate capability portfolio management.',
+    ], 2),
+    technology: pick([
+      hasLegacy && 'Core system modernisation capital: Multi-year investment allocation for the phased migration of legacy core systems to cloud-native architecture — sequenced to maximise operational continuity while systematically eliminating technical debt and the ongoing cost it creates.',
+      hasCloud  && 'Cloud migration acceleration programme: A structured, time-bound cloud migration programme — progressing from lift-and-shift to cloud-native optimisation — targeting 60–70% of production workloads on cloud infrastructure within 18 months.',
+      hasCyber  && 'Cybersecurity infrastructure investment: Investment in next-generation endpoint protection, SIEM and SOAR tooling, identity and access management, and third-party risk management — with a clear programme to achieve target security maturity within 12 months.',
+      hasLockIn && 'Vendor diversification and open-standards architecture: Investment in API abstraction layers and open-standard data formats to reduce proprietary vendor lock-in and preserve architectural flexibility as the AI and cloud tooling market continues to evolve at pace.',
+      'Developer productivity and platform engineering: Investment in internal developer platforms, CI/CD automation, and AI-assisted coding tooling — targeting a 30–40% improvement in engineering throughput without proportional headcount growth, enabling faster product and AI delivery cycles.',
+      'Enterprise architecture governance capability: Establishing a Technology Architecture Review Board with clear standards, decision rights, a maintained technology radar, and a formal review process for significant vendor and platform commitments across the organisation.',
+      isTech && 'API platform and ecosystem infrastructure: Investment in a scalable, developer-friendly API management and monetisation platform — enabling partner integrations, third-party ecosystem revenue, and faster internal service composition at enterprise scale.',
+    ], 2)
+  };
+
+  return { execSummary, scores: { opportunityScore: opp, riskScore: risk, readinessScore: ready }, swot, porter, valueChain, capabilityMaturity, strategicInitiatives, investmentPriorities, industryLabel, segLabel };
+}
+
+function runAnalysis() {
   const industry    = document.getElementById('industry').value.trim();
   const segment     = document.getElementById('segment').value.trim();
   const revenue     = document.getElementById('revenue').value;
@@ -737,184 +682,78 @@ async function runAnalysis() {
   const techChallenges = getChips('techChips');
   const goals       = getChips('goalChips');
 
-  // Keyword-aware validation: accept if any recognisable field has content
-  const keywordFields = [industry, segment, context, competitors];
-  const hasKeyword = keywordFields.some(f => f.length > 0);
-  const hasDropdown = revenue || growthStage || compPos || threat;
-  const hasChip = opModel.length || techChallenges.length || goals.length;
+  const hasContent = [industry, segment, context, competitors].some(f => f.length > 0)
+    || revenue || growthStage || compPos || threat || opModel.length || techChallenges.length || goals.length;
 
-  if (!hasKeyword && !hasDropdown && !hasChip) {
+  if (!hasContent) {
     const err = document.getElementById('errorMsg');
     err.textContent = 'Please provide at least your industry, sector, or some context to generate an analysis.';
     err.classList.add('visible');
     return;
   }
   document.getElementById('errorMsg').classList.remove('visible');
-
-  // UI state
   document.getElementById('inputSection').style.display = 'none';
   document.getElementById('loadingState').classList.add('visible');
   document.getElementById('results').classList.remove('visible');
 
-  const prompt = `You are a senior strategy consultant. Generate a comprehensive strategic analysis for the following organisation, applying SWOT, Porter's Five Forces, value chain analysis, capability maturity modelling, and strategic gap analysis.
-
-COMPANY INPUTS:
-- Industry / Sector: ${industry || 'Not specified'}
-- Market Segment: ${segment || 'Not specified'}
-- Annual Revenue: ${revenue || 'Not specified'}
-- Growth Stage: ${growthStage || 'Not specified'}
-- Operational Model: ${opModel.length ? opModel.join(', ') : 'Not specified'}
-- Digital & Data Maturity (1–10): ${maturity}/10
-- Technology Challenges: ${techChallenges.length ? techChallenges.join(', ') : 'None specified'}
-- Competitive Position: ${compPos || 'Not specified'}
-- Primary Competitive Threat: ${threat || 'Not specified'}
-- Competitors / Disruptors: ${competitors || 'Not specified'}
-- Strategic Goals: ${goals.length ? goals.join(', ') : 'Not specified'}
-- Additional Context: ${context || 'None provided'}
-
-INSTRUCTIONS:
-Return ONLY a valid JSON object (no markdown, no code fences) with exactly this structure:
-
-{
-  "executiveSummary": "3–4 sentences capturing the strategic situation and priority direction.",
-  "scores": {
-    "opportunityScore": <integer 1–100>,
-    "riskScore": <integer 1–100>,
-    "readinessScore": <integer 1–100>
-  },
-  "swot": {
-    "strengths": ["Strength 1: detail", "Strength 2: detail", "Strength 3: detail"],
-    "weaknesses": ["Weakness 1: detail", "Weakness 2: detail", "Weakness 3: detail"],
-    "opportunities": ["Opportunity 1: detail", "Opportunity 2: detail", "Opportunity 3: detail"],
-    "threats": ["Threat 1: detail", "Threat 2: detail", "Threat 3: detail"]
-  },
-  "portersFiveForces": {
-    "competitiveRivalry": ["Point 1: detail", "Point 2: detail"],
-    "supplierPower": ["Point 1: detail", "Point 2: detail"],
-    "buyerPower": ["Point 1: detail", "Point 2: detail"],
-    "threatOfSubstitutes": ["Point 1: detail", "Point 2: detail"],
-    "threatOfNewEntrants": ["Point 1: detail", "Point 2: detail"]
-  },
-  "valueChain": {
-    "primaryActivities": ["Activity 1: strategic insight", "Activity 2: strategic insight", "Activity 3: strategic insight"],
-    "supportActivities": ["Activity 1: strategic insight", "Activity 2: strategic insight", "Activity 3: strategic insight"],
-    "valueLeakage": ["Gap 1: detail", "Gap 2: detail"]
-  },
-  "capabilityMaturity": {
-    "currentState": ["Capability 1: assessment", "Capability 2: assessment", "Capability 3: assessment"],
-    "targetState": ["Capability 1: target", "Capability 2: target", "Capability 3: target"],
-    "gaps": ["Gap 1: detail", "Gap 2: detail", "Gap 3: detail"]
-  },
-  "strategicInitiatives": {
-    "shortTerm": ["Initiative 1: action detail", "Initiative 2: action detail", "Initiative 3: action detail"],
-    "midTerm": ["Initiative 1: action detail", "Initiative 2: action detail", "Initiative 3: action detail"]
-  },
-  "investmentPriorities": {
-    "aiData": ["Priority 1: detail", "Priority 2: detail"],
-    "automation": ["Priority 1: detail", "Priority 2: detail"],
-    "talent": ["Priority 1: detail", "Priority 2: detail"],
-    "technology": ["Priority 1: detail", "Priority 2: detail"]
-  }
-}`;
-
-  try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 3000,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-
-    const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
-
-    const raw = data.content.map(b => b.text || '').join('');
-    const cleaned = raw.replace(/```json|```/g, '').trim();
-    const json = JSON.parse(cleaned);
-
-    renderResults(json, industry, segment, growthStage);
-
-  } catch (err) {
-    document.getElementById('loadingState').classList.remove('visible');
-    document.getElementById('inputSection').style.display = 'block';
-    const errEl = document.getElementById('errorMsg');
-    errEl.textContent = 'Analysis failed: ' + (err.message || 'Unknown error. Please try again.');
-    errEl.classList.add('visible');
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  }
+  setTimeout(() => {
+    const data = generateAnalysis({ industry, segment, revenue, growthStage, maturity, compPos, threat, competitors, context, opModel, techChallenges, goals });
+    renderResults(data, industry, segment, growthStage);
+  }, 1400);
 }
 
-// ─── RENDER RESULTS ──────────────────────────────────────────────────────────
 function renderResults(d, industry, segment, growthStage) {
   document.getElementById('loadingState').classList.remove('visible');
-
-  // Meta
   const now = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('resultsMeta').textContent =
-    `${[industry, segment, growthStage].filter(Boolean).join(' · ')} · Generated ${now}`;
+    [d.industryLabel||industry, segment, growthStage].filter(Boolean).join(' · ') + ' · Generated ' + now;
 
-  // Score cards
   document.getElementById('scoreGrid').innerHTML = `
     <div class="score-card"><div class="score-num">${d.scores.opportunityScore}<span style="font-size:16px;color:var(--text-secondary)">/100</span></div><div class="score-label">Opportunity Score</div></div>
     <div class="score-card"><div class="score-num" style="color:#EA4335">${d.scores.riskScore}<span style="font-size:16px;color:var(--text-secondary)">/100</span></div><div class="score-label">Risk Exposure</div></div>
-    <div class="score-card"><div class="score-num" style="color:#34A853">${d.scores.readinessScore}<span style="font-size:16px;color:var(--text-secondary)">/100</span></div><div class="score-label">Strategic Readiness</div></div>
-  `;
+    <div class="score-card"><div class="score-num" style="color:#34A853">${d.scores.readinessScore}<span style="font-size:16px;color:var(--text-secondary)">/100</span></div><div class="score-label">Strategic Readiness</div></div>`;
 
-  // Exec summary
-  document.getElementById('execSummary').innerHTML = `
-    <h3>Executive Summary</h3>
-    <p>${d.executiveSummary}</p>
-  `;
+  document.getElementById('execSummary').innerHTML = `<h3>Executive Summary</h3><p>${d.execSummary}</p>`;
 
-  // Build panels
   const panels = document.getElementById('tabPanels');
   panels.innerHTML = '';
 
-  // SWOT
   panels.innerHTML += `<div class="framework-panel active" id="panel-swot">
-    ${renderSection('Strengths', d.swot.strengths, 'green', 'Internal Advantage', 'tag-green')}
-    ${renderSection('Weaknesses', d.swot.weaknesses, 'red', 'Internal Gap', 'tag-red')}
-    ${renderSection('Opportunities', d.swot.opportunities, '', 'Market Opportunity', 'tag-blue')}
-    ${renderSection('Threats', d.swot.threats, 'amber', 'External Risk', 'tag-amber')}
+    ${renderSection('Strengths',d.swot.strengths,'green','Internal Advantage','tag-green')}
+    ${renderSection('Weaknesses',d.swot.weaknesses,'red','Internal Gap','tag-red')}
+    ${renderSection('Opportunities',d.swot.opportunities,'','Market Opportunity','tag-blue')}
+    ${renderSection('Threats',d.swot.threats,'amber','External Risk','tag-amber')}
   </div>`;
 
-  // Porter's
   panels.innerHTML += `<div class="framework-panel" id="panel-porter">
-    ${renderSection('Competitive Rivalry', d.portersFiveForces.competitiveRivalry, 'red', 'Force Analysis', 'tag-red')}
-    ${renderSection('Supplier Power', d.portersFiveForces.supplierPower, 'amber', 'Force Analysis', 'tag-amber')}
-    ${renderSection('Buyer Power', d.portersFiveForces.buyerPower, 'amber', 'Force Analysis', 'tag-amber')}
-    ${renderSection('Threat of Substitutes', d.portersFiveForces.threatOfSubstitutes, 'purple', 'Force Analysis', 'tag-purple')}
-    ${renderSection('Threat of New Entrants', d.portersFiveForces.threatOfNewEntrants, 'purple', 'Force Analysis', 'tag-purple')}
+    ${renderSection('Competitive Rivalry',d.porter.competitiveRivalry,'red','Force Analysis','tag-red')}
+    ${renderSection('Supplier Power',d.porter.supplierPower,'amber','Force Analysis','tag-amber')}
+    ${renderSection('Buyer Power',d.porter.buyerPower,'amber','Force Analysis','tag-amber')}
+    ${renderSection('Threat of Substitutes',d.porter.threatOfSubstitutes,'purple','Force Analysis','tag-purple')}
+    ${renderSection('Threat of New Entrants',d.porter.threatOfNewEntrants,'purple','Force Analysis','tag-purple')}
   </div>`;
 
-  // Value Chain
   panels.innerHTML += `<div class="framework-panel" id="panel-value">
-    ${renderSection('Primary Activities', d.valueChain.primaryActivities, 'green', 'Core Operations', 'tag-green')}
-    ${renderSection('Support Activities', d.valueChain.supportActivities, '', 'Enabling Functions', 'tag-blue')}
-    ${renderSection('Value Leakage & Gaps', d.valueChain.valueLeakage, 'red', 'Strategic Risk', 'tag-red')}
+    ${renderSection('Primary Activities',d.valueChain.primaryActivities,'green','Core Operations','tag-green')}
+    ${renderSection('Support Activities',d.valueChain.supportActivities,'','Enabling Functions','tag-blue')}
+    ${renderSection('Value Leakage & Gaps',d.valueChain.valueLeakage,'red','Strategic Risk','tag-red')}
   </div>`;
 
-  // Capability Maturity
   panels.innerHTML += `<div class="framework-panel" id="panel-maturity">
-    ${renderSection('Current State', d.capabilityMaturity.currentState, 'amber', 'As-Is', 'tag-amber')}
-    ${renderSection('Target State', d.capabilityMaturity.targetState, 'green', 'To-Be', 'tag-green')}
-    ${renderSection('Capability Gaps', d.capabilityMaturity.gaps, 'red', 'Gap Analysis', 'tag-red')}
+    ${renderSection('Current State',d.capabilityMaturity.currentState,'amber','As-Is Assessment','tag-amber')}
+    ${renderSection('Target State',d.capabilityMaturity.targetState,'green','To-Be Vision','tag-green')}
+    ${renderSection('Capability Gaps',d.capabilityMaturity.gaps,'red','Gap Analysis','tag-red')}
   </div>`;
 
-  // Initiatives
   panels.innerHTML += `<div class="framework-panel" id="panel-initiatives">
     ${renderTimeline(d.strategicInitiatives.shortTerm, d.strategicInitiatives.midTerm)}
   </div>`;
 
-  // Investment
   panels.innerHTML += `<div class="framework-panel" id="panel-investment">
-    ${renderSection('AI & Data Platforms', d.investmentPriorities.aiData, '', 'Capital Priority', 'tag-blue')}
-    ${renderSection('Automation Opportunities', d.investmentPriorities.automation, 'green', 'Efficiency Gain', 'tag-green')}
-    ${renderSection('Talent & Capability', d.investmentPriorities.talent, 'purple', 'People Investment', 'tag-purple')}
-    ${renderSection('Technology Infrastructure', d.investmentPriorities.technology, 'amber', 'Foundation', 'tag-amber')}
+    ${renderSection('AI & Data Platforms',d.investmentPriorities.aiData,'','Capital Priority','tag-blue')}
+    ${renderSection('Automation Opportunities',d.investmentPriorities.automation,'green','Efficiency Gain','tag-green')}
+    ${renderSection('Talent & Capability',d.investmentPriorities.talent,'purple','People Investment','tag-purple')}
+    ${renderSection('Technology Infrastructure',d.investmentPriorities.technology,'amber','Foundation','tag-amber')}
   </div>`;
 
   document.getElementById('results').classList.add('visible');
